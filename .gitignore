@@ -1,0 +1,50 @@
+# ===================
+# Node.js / TypeScript
+# ===================
+node_modules/
+out/
+dist/
+*.tsbuildinfo
+
+# ===================
+# VS Code Extension
+# ===================
+.vscode-test/
+*.vsix
+
+# ===================
+# Rust / WASM
+# ===================
+latex-ruff-core/target/
+latex-ruff-core/pkg/
+latex-ruff-core/Cargo.lock
+
+# ===================
+# IDE / Editor
+# ===================
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ===================
+# Debug / Test Output
+# ===================
+test/debug_*_output.tex
+test/debug_sync_output.tex
+test/debug_vscode_output.tex
+*.log
+
+# ===================
+# OS Generated
+# ===================
+Thumbs.db
+.DS_Store
+
+# ===================
+# Temporary Files
+# ===================
+*.tmp
+*.temp
+.cache/

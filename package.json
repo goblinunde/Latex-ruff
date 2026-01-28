@@ -1,0 +1,169 @@
+{
+  "name": "latex-align-indent",
+  "displayName": "LaTeX Align Indent",
+  "description": "LaTeX Align Indent (Full-width character support)",
+  "version": "0.0.10",
+  "publisher": "keppy",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KeppyNaushika/latex-align-indent"
+  },
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:latex"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "latex",
+        "aliases": [
+          "LaTeX",
+          "latex",
+          "TeX"
+        ],
+        "extensions": [
+          ".tex",
+          ".latex",
+          ".ltx"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "latex-align-indent.formatDocument",
+        "title": "Format LaTeX Document",
+        "category": "LaTeX"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "latex-align-indent.formatDocument",
+        "key": "ctrl+shift+i",
+        "mac": "cmd+shift+i",
+        "when": "editorTextFocus && resourceExtname == .tex"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "resourceExtname == .tex",
+          "command": "latex-align-indent.formatDocument",
+          "group": "1_modification"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "latex-align-indent.formatDocument",
+          "when": "resourceExtname == .tex"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "LaTeX Align Indent",
+      "properties": {
+        "latex-align-indent.formatOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Format automatically on save"
+        },
+        "latex-align-indent.alignEnvironments": {
+          "type": "boolean",
+          "default": true,
+          "description": "Align tabular environments"
+        },
+        "latex-align-indent.indentEnvironments": {
+          "type": "boolean",
+          "default": true,
+          "description": "Indent environments"
+        },
+        "latex-align-indent.indentInsideEnvironments": {
+          "type": "boolean",
+          "default": true,
+          "description": "Indent content inside environments"
+        },
+        "latex-align-indent.maxConsecutiveBlankLines": {
+          "type": "number",
+          "default": 1,
+          "description": "Maximum consecutive blank lines"
+        },
+        "latex-align-indent.trimTrailingWhitespace": {
+          "type": "boolean",
+          "default": true,
+          "description": "Remove trailing whitespace"
+        },
+        "latex-align-indent.formatBraces": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format braces"
+        },
+        "latex-align-indent.breakBeforeEnvironments": {
+          "type": "boolean",
+          "default": false,
+          "description": "Insert line break before \\begin{} and \\end{}"
+        },
+        "latex-align-indent.skipTikz": {
+          "type": "boolean",
+          "default": false,
+          "description": "Exclude tikzpicture / pgfplots environments from formatting"
+        },
+        "latex-align-indent.maxLineLength": {
+          "type": "number",
+          "default": 0,
+          "description": "Maximum line length (0 to disable)"
+        },
+        "latex-align-indent.preserveBlankLines": {
+          "type": "boolean",
+          "default": true,
+          "description": "Preserve blank lines"
+        },
+        "latex-align-indent.environments": {
+          "type": "array",
+          "default": [
+            "align",
+            "align*",
+            "tabular",
+            "tabular*",
+            "array",
+            "array*",
+            "alignat",
+            "alignat*",
+            "gather",
+            "gather*",
+            "multline",
+            "multline*",
+            "eqnarray",
+            "eqnarray*"
+          ],
+          "description": "Environments to align"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "build": "npx vsce@latest package",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.10.9",
+    "@types/vscode": "^1.105.0",
+    "@typescript-eslint/eslint-plugin": "^8.54.0",
+    "@typescript-eslint/parser": "^8.54.0",
+    "eslint": "^9.39.2",
+    "mocha": "^11.7.4",
+    "typescript": "^5.9.3"
+  }
+}

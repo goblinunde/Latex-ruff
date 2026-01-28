@@ -1,0 +1,61 @@
+\documentclass{article}
+\usepackage{tikz}
+\usepackage{pgf}
+
+\begin{document}
+
+  % Problem case 1: foreach loop
+  \foreach \x in {-15,-14,...,15} {
+  \draw[dash pattern=on 0 off .25mm, line cap=round] (\x,-15.25) -- (\x,15.25);
+}
+
+  % Problem case 2: Complex newcommand
+  \newcommand{\drawInCoordinatePlane}[7]{
+  % #1: fx (Function expression, e.g. \x+2)
+  % #2: x_min
+  % #3: x_max
+  % #4: y_min
+  % #5: y_max
+  % #6: node_option (e.g. above right)
+  % #7: text (e.g. $y=x+2$)
+
+  % Draw function with clipping
+  \begin{scope}
+  \clip (#2,#4) rectangle (#3,#5);
+  \draw[thick, domain=#2:#3] plot (\x, {#1});
+  \end{scope}
+
+  % Direct calculation of function value at x=#3
+  \pgfmathsetmacro{\xmax}{#3}
+  \def\x{#3}
+  \pgfmathsetmacro{\yatxmax}{#1}
+
+  % Range check and node positioning
+  \pgfmathparse{\yatxmax > #5 ? 1 : (\yatxmax < #4 ? -1 : 0)}
+  \pgfmathtruncatemacro{\rangecheck}{\pgfmathresult}
+
+  \ifnum\rangecheck=0
+  % If within range
+  \node[#6] at (#3,\yatxmax) {#7};
+  \else
+  % If out of range, calculate x coordinate where f(x) = y_target
+  \pgfmathsetmacro{\ytarget}{\rangecheck > 0 ? #5 : #4}
+
+  % Extract coefficients from linear function f(x) = ax + b
+  % Calculate coefficients based on format of #1
+  \pgfmathsetmacro{\slope}{#1}  % First calculate at x=1
+  \def\x{1}
+  \pgfmathsetmacro{\atone}{#1}  % Calculate f(1)
+  \def\x{0}
+  \pgfmathsetmacro{\atzero}{#1} % Calculate f(0) = b
+  \pgfmathsetmacro{\slope}{\atone - \atzero}  % a = f(1) - f(0)
+  \pgfmathsetmacro{\intercept}{\atzero}       % b = f(0)
+
+  % Calculate x coordinate where f(x) = y_target: x = (y_target - b) / a
+  \pgfmathsetmacro{\xintersect}{(\ytarget - \intercept) / \slope}
+
+  \node[#6] at (\xintersect,\ytarget) {#7};
+  \fi
+}\
+
+\end{document}
